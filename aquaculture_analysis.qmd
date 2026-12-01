@@ -152,7 +152,7 @@ plot(best_zone)
 eez_raster <- rasterize(eez_reprojected, best_zone, field = 'rgn_id')
 
 # Find area of cells
-area <- cellSize(best_zone, unit = 'km', mask = TRUE)
+area <- cellSize(best_zone, unit = 'km^2', mask = TRUE)
 
 # Select suitable depth and sst zone cells within West Coast EEZs
 eez_masked <- mask(area, best_zone, maskvalue = 0) # Convert 0 values to NA
@@ -166,7 +166,7 @@ zonal_area <- zonal(eez_masked, eez_raster, fun = "sum", na.rm = TRUE)
 #| label: eez_suitable_area
 #| tbl-cap: "Suitable area for marine aquaculture within each West Coast EEZ"
 
-kable(zonal_area, col.names = c("EEZ", "Suitable area (km)"), digits = 1) |>
+kable(zonal_area, col.names = c("EEZ", "Suitable area (km^2)"), digits = 1) |>
   kable_styling(bootstrap_options = "striped")
 ```
 
@@ -182,7 +182,7 @@ tm_shape(map) +
   tm_polygons(
     fill = 'area', # Fill polygons based on suitable area
     fill.legend = tm_legend(
-      title = 'Suitable area (km)',
+      title = 'Suitable area (km^2)',
       position = tm_pos_out('right', 'center')
     )
   ) +
@@ -225,12 +225,12 @@ suitable_aquaculture_eez <- function(
   rcl_depth <- matrix(
     c(
       -Inf,
-      depth_min,
+      -depth_max,
       0, # Not suitable
-      depth_min,
-      depth_max,
+      -depth_max,
+      -depth_min,
       1, # Suitable
-      depth_max,
+      -depth_min,
       Inf,
       0 # Not suitable
     ),
@@ -286,7 +286,7 @@ suitable_aquaculture_eez <- function(
     tm_polygons(
       fill = 'area', # Fill polygons based on suitable area
       fill.legend = tm_legend(
-        title = 'Suitable area (km)',
+        title = 'Suitable area (km^2)',
         position = tm_pos_out('right', 'center')
       )
     ) +
@@ -309,3 +309,13 @@ suitable_aquaculture_eez(
 ```
 
 The red abalone map displays that the Washington EEZ has the highest amount of suitable aquaculture area. The northern California EEZ has the least amount of suitable area.
+
+```{r}
+suitable_aquaculture_eez(
+  species = 'giant pacific kelp',
+  sst_min = 5,
+  sst_max = 20,
+  depth_min = 6,
+  depth_max = 30
+)
+```
