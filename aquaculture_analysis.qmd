@@ -9,6 +9,7 @@ library(terra)
 library(tidyverse)
 library(sf)
 library(tmap)
+library(kableExtra)
 ```
 
 ```{r}
