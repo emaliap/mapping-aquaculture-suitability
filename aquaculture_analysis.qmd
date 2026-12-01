@@ -9,10 +9,6 @@ library(terra)
 library(tidyverse)
 library(sf)
 library(tmap)
-library(kableExtra)
-library(spData)
-library(spDataLarge)
-library(geodata)
 ```
 
 ```{r}
