@@ -17,7 +17,7 @@ library(geodata)
 
 ```{r}
 # Read in the data
-wc <- st_read('data/wc_regions_clean.shp')
+eez <- st_read('data/wc_regions_clean.shp')
 sst_2008 <- rast('data/average_annual_sst_2008.tif')
 sst_2009 <- rast('data/average_annual_sst_2009.tif')
 sst_2010 <- rast('data/average_annual_sst_2010.tif')
@@ -46,7 +46,7 @@ plot(sst) # Check stack worked
 
 ```{r}
 # Check if all dataframe's CRS match
-if ((st_crs(wc) == crs(sst)) & (crs(sst) == crs(depth))) {
+if ((st_crs(eez) == crs(sst)) & (crs(sst) == crs(depth))) {
   print("It's a match")
 } else {
   warning("Coordinate refrence systems do not match")
@@ -57,13 +57,13 @@ if ((st_crs(wc) == crs(sst)) & (crs(sst) == crs(depth))) {
 # Reproject depth to match sst CRS
 depth_reprojected <- project(depth, sst)
 
-# Reproject wc to match sst CRS
-wc_reprojected <- st_transform(wc, crs(sst))
+# Reproject eez to match sst CRS
+eez_reprojected <- st_transform(eez, crs(sst))
 ```
 
 ```{r}
 # Double check all dataframe's CRS match
-if ((crs(wc_reprojected) == crs(sst)) & (crs(sst) == crs(depth_reprojected))) {
+if ((crs(eez_reprojected) == crs(sst)) & (crs(sst) == crs(depth_reprojected))) {
   print("It's a match")
 } else {
   warning("Coordinate refrence systems still do not match")
@@ -149,7 +149,7 @@ plot(best_zone)
 
 ```{r}
 # Convert EEZ regions to raster cells
-eez_raster <- rasterize(wc_reprojected, best_zone, field = 'rgn_id')
+eez_raster <- rasterize(eez_reprojected, best_zone, field = 'rgn_id')
 
 # Find area of cells
 area <- cellSize(best_zone, unit = 'km', mask = TRUE)
@@ -172,7 +172,7 @@ kable(zonal_area, col.names = c("EEZ", "Suitable area (km)"), digits = 1) |>
 
 ```{r}
 # Join suitable area onto original vector eez data frame
-map <- left_join(wc_reprojected, zonal_area, by = 'rgn_id')
+map <- left_join(eez_reprojected, zonal_area, by = 'rgn_id')
 ```
 
 ```{r}
@@ -209,8 +209,8 @@ suitable_aquaculture_eez <- function(
   # Reproject depth to match sst CRS
   depth_reprojected <- project(depth, sst)
 
-  # Reproject wc to match sst CRS
-  wc_reprojected <- st_transform(wc, crs(sst))
+  # Reproject eez to match sst CRS
+  eez_reprojected <- st_transform(eez, crs(sst))
 
   # Take the mean SST from 2008-2012
   mean_sst <- app(sst, fun = mean, na.rm = TRUE)
@@ -266,7 +266,7 @@ suitable_aquaculture_eez <- function(
   names(best_zone) <- "suitable_sst_depth"
 
   # Convert EEZ regions to raster cells
-  eez_raster <- rasterize(wc_reprojected, best_zone, field = 'rgn_id')
+  eez_raster <- rasterize(eez_reprojected, best_zone, field = 'rgn_id')
 
   # Find area of cells
   area <- cellSize(best_zone, unit = 'km', mask = TRUE)
@@ -278,7 +278,7 @@ suitable_aquaculture_eez <- function(
   zonal_area <- zonal(eez_masked, eez_raster, fun = "sum", na.rm = TRUE)
 
   # Join suitable area onto original vector eez data frame
-  map <- left_join(wc_reprojected, zonal_area, by = 'rgn_id')
+  map <- left_join(eez_reprojected, zonal_area, by = 'rgn_id')
 
   # Create a map of EEZ regions colored by amount of suitable area
   aquaculture_map <- tm_shape(map) +

@@ -1,5 +1,5 @@
 # Prioritizing potential aquaculture
-EDS 223 HW3
+EDS 223 Final Project
 
 ## Repository purpose
 
