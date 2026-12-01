@@ -1,9 +1,8 @@
-# Prioritizing potential aquaculture
-EDS 223 Final Project
+# Mapping Aquaculture Suitability
 
 ## Repository purpose
 
-Contains the script **aquaculture_analysis.qmd** used to develop a function for making maps that display the suitable aquaculture area within West Coast EEZs for different species. 
+Contains the script **aquaculture_analysis.qmd** used to develop a function in R to map suitable aquaculture area within West Coast EEZ for target species. 
 
 ## Repository Structure
 

@@ -1,5 +1,5 @@
 ---
-title: "EDS 223 HW 3: Prioritizing potential aquaculture"
+title: "Mapping Aquaculture Suitability"
 author: "Emalia Partlow"
 warning: false
 ---
@@ -189,7 +189,7 @@ tm_shape(map) +
   tm_legend(position = tm_pos_out('right', 'center'))
 ```
 
-The oyster map displays that the central California EEZ has the highest amount of suitable area for oyster aquacultre. The northern California EEZ has the least amount of suitable area.
+Oyster’s ideal growing conditions are 11 to 30 degrees Celsius and 0 to 70 meters. The map displays that the Central California EEZ has the highest amount of suitable area for oyster aquaculture, with 4,000 to 5,000 km^2 of suitable habitat. The Northern California EEZ has the least amount of suitable area, with less than 1,000 km^2 of suitable habitat.
 
 ```{r}
 # Create a function of the workflow that can be applied to different species
@@ -295,17 +295,6 @@ suitable_aquaculture_eez <- function(
   return(aquaculture_map)
 }
 ```
-```{r}
-suitable_aquaculture_eez(
-  species = 'red abalone',
-  sst_min = 10,
-  sst_max = 18,
-  depth_min = 6,
-  depth_max = 40
-)
-```
-
-The red abalone map displays that the Washington EEZ has the highest amount of suitable aquaculture area. The northern California EEZ has the least amount of suitable area.
 
 ```{r}
 suitable_aquaculture_eez(
@@ -316,3 +305,5 @@ suitable_aquaculture_eez(
   depth_max = 30
 )
 ```
+
+Giant kelp (Macrocystis pyrifera) grows best between 5 to 20 degrees Celsius and 6 to 30 meters. The map displays that the Washington EEZ has the highest amount of suitable area for giant kelp aquaculture, with 2,500 to 3,000 km^2 of suitable habitat. The second most suitable EEZ is located in Central California, with 1,000 - 1,500 km^2 of suitable aquaculture area. Oregon, Northern California, and Southern California all have less than 1,000 km^2 of suitable habitat within their region’s EEZ.
